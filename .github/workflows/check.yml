@@ -1,0 +1,40 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: The newest PhoeCord
+        run: |
+          mkdir ../phoecord && cd ../phoecord
+          tag=$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/Nanda070/phoecord/releases/latest | sed 's|.*/||')
+          file="phoecord-$tag-linux-x86_64.tar.gz"
+          curl -fsSLO "https://github.com/Nanda070/phoecord/releases/download/$tag/$file"
+          curl -fsSLO "https://github.com/Nanda070/phoecord/releases/download/$tag/SHA256SUMS"
+          sha256sum -c SHA256SUMS --ignore-missing
+          tar xzf "$file"
+          echo "PHOECORD=$(find "$PWD" -name phoecord -type f | head -1)" >> "$GITHUB_ENV"
+      - run: python3 scripts/test_check.py "$PHOECORD"
+      - name: The list, and the plugins this pull request changes
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          if [ -n "$BASE" ]; then
+            git show "origin/$BASE:plugins.json" > ../base.json
+            python3 scripts/check.py --base ../base.json --phoecord "$PHOECORD"
+          else
+            python3 scripts/check.py
+          fi
