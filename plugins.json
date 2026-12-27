@@ -1,5 +1,19 @@
 {
   "$schema": "./plugins.schema.json",
   "schema": 1,
-  "plugins": []
+  "plugins": [
+    {
+      "id": "hello_plugin_js",
+      "name": "Hello (JavaScript example)",
+      "author": "PhoeCord",
+      "description": "Counts new messages, and shouts yours when they end with \"!!\"",
+      "version": "0.1.0",
+      "download": "https://raw.githubusercontent.com/Nanda070/phoecord/48d1c8473a4f4a4a1e7ea022a6f1fd3db0ef7099/examples/hello-plugin-js/plugin.js",
+      "sha256": "3f58c843ab2afd27ee05a7253798d5e4951ecf26efcace0d6a9797c6a91ec597",
+      "rights": [
+        "kv"
+      ],
+      "repo": "https://github.com/Nanda070/phoecord"
+    }
+  ]
 }
