@@ -11,7 +11,7 @@ permissions:
 jobs:
   list:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,13 +28,15 @@ jobs:
           tar xzf "$file"
           echo "PHOECORD=$(find "$PWD" -name phoecord -type f | head -1)" >> "$GITHUB_ENV"
       - run: python3 scripts/test_check.py "$PHOECORD"
-      - name: The list, and the plugins this pull request changes
+      - run: rustup target add wasm32-wasip2
+      # This runs the plugin's own build. The job can only read, and holds no secret.
+      - name: The plugins and the list, and what this pull request changes
         env:
           BASE: ${{ github.base_ref }}
         run: |
           if [ -n "$BASE" ]; then
-            git show "origin/$BASE:plugins.json" > ../base.json
-            python3 scripts/check.py --base ../base.json --phoecord "$PHOECORD"
+            git worktree add --detach ../base "$(git merge-base "origin/$BASE" HEAD)"
+            python3 scripts/check.py --base ../base --phoecord "$PHOECORD"
           else
             python3 scripts/check.py
           fi

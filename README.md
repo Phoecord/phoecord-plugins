@@ -1,55 +1,52 @@
 # PhoeCord plugins
 
-The catalog of plugins made by the users of [PhoeCord](https://phoecord.dev). PhoeCord reads
-[plugins.json](plugins.json) from here and installs from it. The plugins themselves stay in their authors'
-repositories; the list holds a link, a SHA-256 and the rights each one asks for.
+The catalog of plugins made by the users of [PhoeCord](https://phoecord.dev). The source of every plugin is in
+[plugins/](plugins). Somebody of the team reads it, GitHub builds it, and PhoeCord installs what came out: the file
+people get is made from the code you see here.
 
 ## Add your plugin
 
 The easy way: press **Add a plugin** in #plugins on [PhoeCord's Discord](https://discord.gg/cheterin) and paste the link
-to your repository. The bot reads your package and opens the pull request. It also finds your later releases by itself.
+to your repository. The bot copies the source into a pull request, and finds your later versions by itself.
 
-By hand, in a pull request: one entry in `plugins.json`, sorted by `id`.
+By hand, in a pull request: one folder, `plugins/<id>/`, called like the `id` of your plugin.
 
-```json
-{
-  "id": "hello",
-  "name": "Hello",
-  "author": "you",
-  "description": "Says hello.",
-  "version": "1.0.0",
-  "download": "https://github.com/you/hello/releases/download/v1.0.0/hello.zip",
-  "sha256": "64 lower-case hex digits",
-  "rights": ["notify"],
-  "repo": "https://github.com/you/hello"
-}
-```
+| Written in | What is in the folder |
+|:---|:---|
+| JavaScript | `plugin.js` |
+| Rust | `plugin.toml`, `Cargo.toml`, `Cargo.lock`, `src/` |
+| TypeScript | `plugin.toml`, `package.json`, `package-lock.json`, `src/`; `npm run build` makes `plugin.wasm` |
 
-- The source is public, with a licence, and the file is in a **release** of the same repository.
-- `id`, `version` and `rights` are the same as in `plugin.toml` or in the header of a `.js` plugin.
-- Leave `checked` out: I add it after reading the code.
+- `README.md` and `LICENSE` are always there: people have to know what it does, and we have to be allowed to share it.
+- Source code only, at most 300 files and 2 MiB. No `.wasm`, no archives, no pictures.
+- Leave `plugins.json` alone. It is written after the merge.
+- Your plugin lives in a repository of its own? Say so in `source.json`, and new versions are found there:
+  `{"repo": "https://github.com/you/plugin", "commit": "the commit this copy is from"}`
 
-How to write and pack a plugin: [the wiki](https://phoecord.dev/wiki/plugin-dev).
+An update is the same: the changed files and a higher `version`. How to write a plugin:
+[the wiki](https://phoecord.dev/wiki/plugin-dev).
 
 ## What happens to a pull request
 
-1. The check installs the plugin with the newest PhoeCord on an empty computer: hash, id, version, rights, and whether
-   the code loads.
-2. Somebody of the team reads the code of that version. Then the entry gets `"checked": true` and is merged.
-3. The plugin gets a post in #unofficial-plugins on Discord.
-
-`checked` belongs to one version. A new version is read again.
+1. The check builds the plugin from its folder and installs it with the newest PhoeCord on an empty computer.
+2. Somebody of the team reads the code. Nothing gets in without that, an update neither.
+3. After the merge GitHub builds it once more, makes a release here and puts it into `plugins.json`, the list PhoeCord
+   reads. The plugin gets a post in #unofficial-plugins on Discord.
 
 A plugin is not taken, or taken out again, when it hides what it does, sends data somewhere its description does not
 name, asks for rights it does not need, writes to people without being told to, or copies code without its licence.
 **A check is not a guarantee.** Look at the rights yourself before you install.
 
+You don't want your code here? Host [a source of your own](https://github.com/Nanda070/phoecord/blob/main/docs/plugins/publishing.md#a-source-of-your-own):
+one link, and your friends install from it. PhoeCord says there that it has not read the code.
+
 ## From the catalog into PhoeCord
 
 A good plugin can become part of PhoeCord. After a week in the catalog its author presses **Make it built-in** in
-#plugins, or opens an issue here. The owner of the repository has to agree in the issue; the author is named, and the
-plugin then leaves the catalog.
+#plugins, or opens an issue here. The author has to agree in the issue and is named, and the plugin then leaves the
+catalog.
 
 ## Something wrong with a plugin?
 
-Bugs go to the plugin's own repository. If one does harm, open an issue here, or write to the team through #modmail on Discord.
+Bugs go to the author: the README of the plugin says where. If one does harm, open an issue here, or write to the team
+through #modmail on Discord.
