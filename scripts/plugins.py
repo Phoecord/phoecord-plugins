@@ -157,6 +157,24 @@ def read(pid, root=ROOT):
     }
 
 
+def notes(pid, version, root=ROOT):
+    """What CHANGELOG.md says about the version: the part under the heading that names it."""
+    path = os.path.join(root, "plugins", pid, "CHANGELOG.md")
+    if not os.path.isfile(path):
+        return ""
+    out, level = [], 0
+    with open(path, encoding="utf-8") as f:
+        for line in f.read().splitlines():
+            mark = re.match(r"(#+)\s+(.*)", line)
+            if level and mark and len(mark[1]) <= level:
+                break
+            if level:
+                out.append(line)
+            elif mark and re.search(rf"(?<![\w.-]){re.escape(version)}(?![\w-]|\.\d)", mark[2]):
+                level = len(mark[1])
+    return "\n".join(out).strip()
+
+
 def run(command, cwd):
     if os.name == "nt":
         command = [shutil.which(command[0]) or command[0], *command[1:]]
@@ -238,7 +256,10 @@ def main(args):
             with open(os.path.join(args[1], "tags.txt"), "w", encoding="utf-8", newline="\n") as f:
                 for i in missing():
                     e = read(i)
-                    f.write(f"{e['download'].split('/')[-2]} {os.path.basename(build(i, args[1]))}\n")
+                    name = os.path.basename(build(i, args[1]))
+                    f.write(f"{e['download'].split('/')[-2]} {name}\n")
+                    with open(os.path.join(args[1], f"{name}.md"), "w", encoding="utf-8", newline="\n") as n:
+                        n.write(notes(i, e["version"]))
         elif len(args) == 2 and args[0] == "list":
             relist(args[1])
         else:

@@ -54,8 +54,8 @@ jobs:
             if gh release view "$tag" > /dev/null 2>&1; then
               gh release download "$tag" --pattern "$file" --dir "$MADE" --clobber
             else
-              gh release create "$tag" "$MADE/$file" --target "$(git rev-parse HEAD)" --title "$tag" \
-                --notes "Built by GitHub Actions from [plugins/${file%.*}](https://github.com/$GITHUB_REPOSITORY/tree/$(git rev-parse HEAD)/plugins/${file%.*})."
+              printf '\n\n%s\n' "Built by GitHub Actions from [plugins/${file%.*}](https://github.com/$GITHUB_REPOSITORY/tree/$(git rev-parse HEAD)/plugins/${file%.*})." >> "$MADE/$file.md"
+              gh release create "$tag" "$MADE/$file" --target "$(git rev-parse HEAD)" --title "$tag" --notes-file "$MADE/$file.md"
             fi
           done < "$MADE/tags.txt"
           python3 scripts/plugins.py list "$MADE"
