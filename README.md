@@ -6,7 +6,7 @@ people get is made from the code you see here.
 
 ## Add your plugin
 
-The easy way: press **Add a plugin** in #plugins on [PhoeCord's Discord](https://discord.gg/cheterin) and paste the link
+The easy way: press **Add a plugin** in #plugins on [PhoeCord's Discord](https://discord.gg/dV3pVd2aDY) and paste the link
 to your repository. The bot copies the source into a pull request, and finds your later versions by itself.
 
 By hand, in a pull request: one folder, `plugins/<id>/`, called like the `id` of your plugin.
