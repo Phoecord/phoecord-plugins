@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/phoecord/phoecord-plugins/main/plugins.schema.json",
   "title": "PhoeCord plugin catalog",
-  "description": "The list of community plugins that PhoeCord can install. See README.md.",
+  "description": "The list PhoeCord installs from. Written by the publish workflow from plugins/, never by hand. See README.md.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -36,7 +36,8 @@
         "download",
         "sha256",
         "rights",
-        "repo"
+        "repo",
+        "checked"
       ],
       "properties": {
         "id": {
@@ -65,9 +66,9 @@
           "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"
         },
         "download": {
-          "description": "HTTPS link to the .zip with plugin.toml and plugin.wasm, or to a plugin written as one .js file (the link must end in .js). Use a link to a fixed release file, never to a branch.",
+          "description": "The file GitHub Actions built from the plugin's folder.",
           "type": "string",
-          "pattern": "^https://[^\\s/][^\\s]*$"
+          "pattern": "^https://github\\.com/phoecord/phoecord-plugins/releases/download/[^/]+/[a-z0-9_]+\\.(zip|js)$"
         },
         "sha256": {
           "description": "Lower-case hex SHA-256 of the downloaded .zip or .js file.",
@@ -93,13 +94,13 @@
           }
         },
         "repo": {
-          "description": "HTTPS link to the source on GitHub. New versions are looked for in its releases.",
+          "description": "The folder with the source.",
           "type": "string",
-          "pattern": "^https://github\\.com/[A-Za-z0-9-]+/[A-Za-z0-9._-]+$"
+          "pattern": "^https://github\\.com/phoecord/phoecord-plugins/tree/main/plugins/[a-z0-9_]+$"
         },
         "checked": {
-          "description": "Set by the team only: somebody read the code of this very version. A new version starts without it.",
-          "type": "boolean"
+          "description": "Always true: the code was read before it was merged.",
+          "const": true
         }
       }
     }

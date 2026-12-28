@@ -1,0 +1,71 @@
+# After a merge: builds every version the list does not have yet, makes a release of each, and puts the new
+# plugins.json on the branch `list`. That branch comes into main as a pull request, with the same check as any other.
+name: publish
+
+on:
+  push:
+    branches: [main]
+    paths: ["plugins/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: publish
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - run: rustup target add wasm32-wasip2
+      # The plugins' own builds run here, so this job can write nothing.
+      - run: python3 scripts/plugins.py release made
+      - uses: actions/upload-artifact@v4
+        with:
+          name: made
+          path: made
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: made
+          path: ${{ runner.temp }}/made
+      - name: A release of each, and the list
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MADE: ${{ runner.temp }}/made
+        run: |
+          while read -r tag file; do
+            # A release that is there already keeps its file: people may have its hash.
+            if gh release view "$tag" > /dev/null 2>&1; then
+              gh release download "$tag" --pattern "$file" --dir "$MADE" --clobber
+            else
+              gh release create "$tag" "$MADE/$file" --target "$(git rev-parse HEAD)" --title "$tag" \
+                --notes "Built by GitHub Actions from [plugins/${file%.*}](https://github.com/$GITHUB_REPOSITORY/tree/$(git rev-parse HEAD)/plugins/${file%.*})."
+            fi
+          done < "$MADE/tags.txt"
+          python3 scripts/plugins.py list "$MADE"
+          if git diff --quiet plugins.json; then
+            echo "The list is up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c list
+          git commit -m "chore: the list after the last merge" plugins.json
+          git push --force origin list
+          echo "The new list is on the branch \`list\`, for a pull request." >> "$GITHUB_STEP_SUMMARY"
