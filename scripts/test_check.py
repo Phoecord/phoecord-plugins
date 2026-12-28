@@ -101,6 +101,14 @@ class Catalog(unittest.TestCase):
                 self.assertEqual((z.read("README.md"), z.read("plugin.wasm")), (b"README.md", b"code"))
         self.assertEqual(plugins.read("world", self.root)["author"], "a, b")
 
+    def test_the_notes_of_a_release_are_its_part_of_the_changelog(self):
+        self.assertEqual(plugins.notes("hello", "1.0.0", self.root), "")
+        self.put("plugins/hello/CHANGELOG.md", "# Changelog\n\n## [1.0.0] - 2026-12-28\n\n### Added\n- a\n\n## 0.1.0\n- old\n\n## 11.0.0-beta\n- other\n")
+        self.assertEqual(plugins.notes("hello", "1.0.0", self.root), "### Added\n- a")
+        self.assertEqual(plugins.notes("hello", "0.1.0", self.root), "- old")
+        self.assertEqual(plugins.notes("hello", "11.0.0", self.root), "", "a beta is another version")
+        self.assertEqual(plugins.notes("hello", "2.0.0", self.root), "")
+
     def test_folders_that_are_refused(self):
         self.rust()
         for path, text, words in [

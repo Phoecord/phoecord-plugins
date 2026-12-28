@@ -18,6 +18,8 @@ By hand, in a pull request: one folder, `plugins/<id>/`, called like the `id` of
 | TypeScript | `plugin.toml`, `package.json`, `package-lock.json`, `src/`; `npm run build` makes `plugin.wasm` |
 
 - `README.md` and `LICENSE` are always there: people have to know what it does, and we have to be allowed to share it.
+- `CHANGELOG.md` if you like: the part under the heading with the version, such as `## 1.2.0`, becomes the notes of its
+  release.
 - Source code only, at most 300 files and 2 MiB. No `.wasm`, no archives, no pictures.
 - Leave `plugins.json` alone. It is written after the merge.
 - Your plugin lives in a repository of its own? Say so in `source.json`, and new versions are found there:
