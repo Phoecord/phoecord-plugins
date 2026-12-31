@@ -1,0 +1,13 @@
+menu-ai-translate = AI Translate / Undo
+setting-api-key = Gemini API key (from aistudio.google.com)
+setting-target = Translate to
+setting-model = Gemini model
+setting-auto = Auto-translate messages in the channel you are reading (sends them to Google)
+setting-skip = Languages not to translate, one per line (for example English, German)
+title = AI Translate
+no-key = Add your Gemini API key in this plugin's settings first.
+no-text = This message has no text to translate.
+bad-key = Gemini refused the API key. Check it in this plugin's settings.
+limit = Gemini's rate limit is reached. Try again in a minute.
+blocked = Gemini gave no translation for this message.
+failed = Gemini did not answer ({ $why }).
