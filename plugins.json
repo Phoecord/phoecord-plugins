@@ -1,5 +1,93 @@
 {
   "$schema": "./plugins.schema.json",
   "schema": 1,
-  "plugins": []
+  "plugins": [
+    {
+      "id": "ai_translate",
+      "name": "AI Translate (Gemini)",
+      "author": "Luner-0",
+      "description": "Translate messages with Google Gemini, on a click or automatically. Needs your own API key",
+      "version": "0.2.3",
+      "download": "https://github.com/phoecord/phoecord-plugins/releases/download/ai_translate-0.2.3/ai_translate.zip",
+      "rights": [
+        "fetch",
+        "rest",
+        "emit_dispatch",
+        "guilds",
+        "notify"
+      ],
+      "repo": "https://github.com/phoecord/phoecord-plugins/tree/main/plugins/ai_translate",
+      "checked": true,
+      "sha256": "22ca54ae8a4f0758875ecf88242d714d9dc4048ca1e284e8b3fae63aa48a89d7"
+    },
+    {
+      "id": "better_plus_reacts",
+      "name": "BetterPlusReacts",
+      "author": "Joona, TejasLamba2006",
+      "description": "Send ++:emoji: to react to the second-newest message, +++:emoji: to the third-newest and so on. Reacts through Discord's API as you",
+      "version": "0.1.1",
+      "download": "https://github.com/phoecord/phoecord-plugins/releases/download/better_plus_reacts-0.1.1/better_plus_reacts.zip",
+      "rights": [
+        "rest",
+        "emit_dispatch"
+      ],
+      "repo": "https://github.com/phoecord/phoecord-plugins/tree/main/plugins/better_plus_reacts",
+      "checked": true,
+      "sha256": "547c4f93c9b6ffe8ec03ccb73e6d68607b5a48ae8d9632e11753e141eb93e955"
+    },
+    {
+      "id": "blur_nsfw",
+      "name": "BlurNSFW",
+      "author": "Ven, TejasLamba2006",
+      "description": "Covers pictures and videos in NSFW channels until you click them",
+      "version": "0.1.1",
+      "download": "https://github.com/phoecord/phoecord-plugins/releases/download/blur_nsfw-0.1.1/blur_nsfw.zip",
+      "rights": [
+        "rest"
+      ],
+      "repo": "https://github.com/phoecord/phoecord-plugins/tree/main/plugins/blur_nsfw",
+      "checked": true,
+      "sha256": "d52b2cc418d3defd4e4c038a8e1bb44074c3af65837d5e462a0a7a750c93747c"
+    },
+    {
+      "id": "declutter",
+      "name": "Declutter",
+      "author": "Leon135, prism, Kyuuhachi, SomeAspy, TejasLamba2006",
+      "description": "Hides avatar decorations, nameplates and server tags",
+      "version": "0.1.1",
+      "download": "https://github.com/phoecord/phoecord-plugins/releases/download/declutter-0.1.1/declutter.zip",
+      "rights": [
+        "rest",
+        "emit_dispatch",
+        "plugins"
+      ],
+      "repo": "https://github.com/phoecord/phoecord-plugins/tree/main/plugins/declutter",
+      "checked": true,
+      "sha256": "ee7466fe83fae891006d065cff2d9b5cd51ec48ddf74445e7504224198614bb4"
+    },
+    {
+      "id": "markdown_tables",
+      "name": "MarkdownTables",
+      "author": "yafyx, TejasLamba2006",
+      "description": "Shows Markdown tables in messages from other people as aligned columns",
+      "version": "0.1.1",
+      "download": "https://github.com/phoecord/phoecord-plugins/releases/download/markdown_tables-0.1.1/markdown_tables.zip",
+      "rights": [],
+      "repo": "https://github.com/phoecord/phoecord-plugins/tree/main/plugins/markdown_tables",
+      "checked": true,
+      "sha256": "664e38edd068a68c571147ba057e02e33dc1e29e864ed616e84f93506570cb29"
+    },
+    {
+      "id": "starcord",
+      "name": "Starcord",
+      "author": "_starweaver_",
+      "description": "Explicit !ok text tools for outgoing messages",
+      "version": "0.4.0",
+      "download": "https://github.com/phoecord/phoecord-plugins/releases/download/starcord-0.4.0/starcord.zip",
+      "rights": [],
+      "repo": "https://github.com/phoecord/phoecord-plugins/tree/main/plugins/starcord",
+      "checked": true,
+      "sha256": "877063ebf9a4c2a333aa15341873b1323ac2a1f50b67198cae10f3339460aac2"
+    }
+  ]
 }
