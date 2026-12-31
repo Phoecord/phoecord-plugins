@@ -1,0 +1,48 @@
+id = "ai_translate"
+name = "AI Translate (Gemini)"
+version = "0.2.3"
+api = 1
+description = "Translate messages with Google Gemini, on a click or automatically. Needs your own API key"
+authors = ["Luner-0"]
+layers = ["network"]
+
+# The read marks say which channel is open. Do not add message events: see src/lib.rs.
+events = ["ui:menu_action", "dispatch:PHOECORD_TIMER", "rest_response:POST /channels/*/messages/*/ack"]
+# rest: read messages, nothing else. emit_dispatch: show the result, on this PC only.
+rights = ["fetch", "rest", "emit_dispatch", "guilds", "notify"]
+fetch = ["generativelanguage.googleapis.com"]
+
+[[menu]]
+id = "ai_translate"
+label = "menu-ai-translate"
+icon = "Language"
+
+[[setting]]
+key = "apiKey"
+kind = "text"
+default = ""
+label = "setting-api-key"
+
+[[setting]]
+key = "target"
+kind = "text"
+default = "English"
+label = "setting-target"
+
+[[setting]]
+key = "model"
+kind = "text"
+default = "gemini-3.5-flash-lite"
+label = "setting-model"
+
+[[setting]]
+key = "autoTranslate"
+kind = "bool"
+default = false
+label = "setting-auto"
+
+[[setting]]
+key = "skipLanguages"
+kind = "list"
+default = ["English"]
+label = "setting-skip"

@@ -1,0 +1,23 @@
+[package]
+name = "ai-translate"
+version = "0.2.3"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# Must be named `phoecord`; pinned to PhoeCord 1.5.11.
+phoecord = { package = "phoecord-plugin-sdk", git = "https://github.com/Nanda070/phoecord", rev = "37da48d773b1d45d2aa75dd3e42358ff0be99e73" }
+serde_json = "1"
+whatlang = "0.18"
+
+[workspace]
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+codegen-units = 1
